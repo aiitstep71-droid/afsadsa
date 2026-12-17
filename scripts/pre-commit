@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[Quality Gate] Checking Ruff lint rules..."
+ruff check .
+
+echo "[Quality Gate] Checking Ruff formatting..."
+ruff format --check .
+
+echo "[Quality Gate] Running pytest suite..."
+pytest
+
+echo "[Quality Gate] All checks passed. Commit allowed."
