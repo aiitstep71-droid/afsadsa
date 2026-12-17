@@ -103,3 +103,6 @@ Windows PowerShell:
    ```
 3. Хук `.git/hooks/pre-commit` запустит `ruff check .` и **заблокирует коммит** с ошибкой `F401`.
 4. Откатите изменение (`git checkout -- src/delivery/service.py`) и повторите проверку — коммит пройдёт.
+
+## Issues
+- Issues #1, #2, #3 completed via feature branches and merged into `main`.
