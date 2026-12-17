@@ -1,13 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [ -x ".venv/Scripts/ruff.exe" ]; then
+  RUFF=".venv/Scripts/ruff.exe"
+  PYTEST=".venv/Scripts/pytest.exe"
+elif [ -x ".venv/bin/ruff" ]; then
+  RUFF=".venv/bin/ruff"
+  PYTEST=".venv/bin/pytest"
+else
+  RUFF="ruff"
+  PYTEST="pytest"
+fi
+
 echo "[Quality Gate] Checking Ruff lint rules..."
-ruff check .
+"$RUFF" check .
 
 echo "[Quality Gate] Checking Ruff formatting..."
-ruff format --check .
+"$RUFF" format --check .
 
 echo "[Quality Gate] Running pytest suite..."
-pytest
+"$PYTEST"
 
 echo "[Quality Gate] All checks passed. Commit allowed."
