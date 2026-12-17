@@ -63,7 +63,7 @@ class DeliveryService:
         self._strategy_resolver = strategy_resolver
 
     def calculate_price(self, request: OrderRequest) -> PriceBreakdown:
-        """Validate the request and compute a full price breakdown without side effects."""
+        """Validate the request and compute a price breakdown with no side effects."""
         request.validate()
         strategy = self._strategy_resolver(request.delivery_type)
         base_cost, eta_days = strategy.calculate(request.zone, request.weight_kg)
